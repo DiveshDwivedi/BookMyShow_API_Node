@@ -1,0 +1,67 @@
+                          +------------------+
+                          |      User        |
+                          +------------------+
+                          | _id (PK)         |
+                          | name             |
+                          | email            |
+                          | password         |
+                          | userRole         |
+                          | userStatus       |
+                          +------------------+
+                                   |
+                                   | 1
+                                   |
+                                   | M
+                          +------------------+
+                          |     Booking      |
+                          +------------------+
+                          | _id (PK)         |
+                          | showId (FK)      |
+                          | userId (FK)      |
+                          | noOfSeats        |
+                          | totalCost        |
+                          | status           |
+                          +------------------+
+                                   |
+                                   | 1
+                                   |
+                                   | 1
+                          +------------------+
+                          |     Payment      |
+                          +------------------+
+                          | _id (PK)         |
+                          | bookingId (FK)   |
+                          | amount           |
+                          | paymentMethod    |
+                          | paymentStatus    |
+                          | transactionId    |
+                          +------------------+
+
+                                   ^
+                                   |
+                                   | M
+                          +------------------+
+                          |      Show        |
+                          +------------------+
+                          | _id (PK)         |
+                          | theaterId (FK)   |
+                          | movieId (FK)     |
+                          | timing           |
+                          | price            |
+                          | noOfSeats        |
+                          | format           |
+                          +------------------+
+                           /                \
+                          /                  \
+                         v                    v
+
+               +-----------+          +-----------+
+               |  Theater  |          |   Movie   |
+               +-----------+          +-----------+
+               | _id (PK)  |          | _id (PK)  |
+               | name      |          | name      |
+               | city      |          | language  |
+               | address   |          | director  |
+               | pincode   |          | release   |
+               | owner     |          | status    |
+               +-----------+          +-----------+
